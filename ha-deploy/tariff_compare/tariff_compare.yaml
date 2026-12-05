@@ -1,0 +1,10 @@
+# Agile vs Flux, last 30 complete smart-meter days. Own app; imports nothing
+# from ai_solar. Settings and defaults: tariff_compare_app.DEFAULTS.
+tariff_compare:
+  module: tariff_compare.tariff_compare_app
+  class: TariffCompare
+  region: J
+  days: 30
+  run_at: "06:00:00"
+  strategy_switch_date: "2026-10-20"
+  store_path: /config/tariff_compare/meter_halfhours.json

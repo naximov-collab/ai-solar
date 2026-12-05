@@ -1,0 +1,1135 @@
+{
+  "saved_at": "2026-09-05T16:05:01.964710+01:00",
+  "ok": true,
+  "errors": [
+    "V16:soc=100.0>=90.0"
+  ],
+  "plan": {
+    "mode": "export_and_charge",
+    "summary": "Negative-import arbitrage: sell ~20.0 kWh 17:00-19:30 (revenue-max, keep \u226523%); recharge ~20.0 kWh tomorrow 09:00-16:00 (avg import -3.2p)",
+    "why": "Negative-import arbitrage: sell ~20.0 kWh 17:00-19:30 (revenue-max, keep \u226523%); recharge ~20.0 kWh tomorrow 09:00-16:00 (avg import -3.2p)",
+    "confidence": 0.75,
+    "benefit_lb_gbp": 1.1368,
+    "export": {
+      "enabled": true,
+      "start": "17:00",
+      "end": "19:30",
+      "kwh": 20.0,
+      "power_kw": 8.0,
+      "revenue_gbp": 4.437,
+      "soc_start_pct": 100.0,
+      "soc_end_pct": 37.5
+    },
+    "charge": {
+      "enabled": true,
+      "start": "09:00",
+      "end": "16:00",
+      "kwh": 20.0,
+      "day": "tomorrow",
+      "date": "2026-09-06",
+      "power_kw": 8.0,
+      "avg_rate_gbp": -0.0324,
+      "cost_gbp": -0.649,
+      "soc_start_pct": 37.5,
+      "soc_end_pct": 100.0
+    },
+    "meta": {
+      "source": "deterministic_arbitrage",
+      "tranche": "arbitrage_D18",
+      "sellable_arbitrage_kwh": 20.62,
+      "window_pick": "revenue_max_arbitrage",
+      "arbitrage_mode": true,
+      "arbitrage_charge": {
+        "start": "09:00",
+        "end": "16:00",
+        "kwh": 20.0,
+        "day": "tomorrow",
+        "avg_rate": -0.0324375
+      },
+      "path": "policy",
+      "fallback_reason": "policy",
+      "horizon_reserve_d26": true,
+      "horizon_deficit_hold": {
+        "horizon_reserve_active": true,
+        "prefer_hold_for_horizon_deficit": false,
+        "horizon_ok": false,
+        "horizon_reason": "cloudy_or_deficit_ahead",
+        "horizon_deficit_kwh": 33.99,
+        "horizon_weak_days": 7,
+        "horizon_days_available": 8,
+        "material_kwh": 0.5,
+        "latched": false,
+        "reason": "horizon_reserve"
+      },
+      "export_window_repaired": true,
+      "v7": {
+        "spare_exportable_kwh": 24.64,
+        "extra_hold_kwh": 0.0,
+        "solcast_tomorrow_kwh": 28.3163,
+        "refill_strength": 1.0,
+        "selfuse_weight_eff": 0.55,
+        "effective_target_kwh": 7.36
+      },
+      "v4": {
+        "export_kwh": 20.0,
+        "end_energy_kwh": 12.0,
+        "end_soc_pct": 37.5,
+        "effective_target_kwh": 7.36,
+        "floor_kwh": 12.8,
+        "d18_keep": true
+      },
+      "v10": {
+        "exportable_kwh": 20.0,
+        "revenue_lb": 4.4368,
+        "opportunity_cost": 3.3,
+        "benefit_lb": 1.1368,
+        "min_benefit_gbp": 0.15,
+        "opp_per_kwh": 0.165,
+        "eligible_hh": 5,
+        "surplus_tranche": false,
+        "rule": "V10"
+      },
+      "v9": {
+        "confidence": 0.75,
+        "min_confidence": 0.45
+      },
+      "v15": {
+        "value_use": 0.50211,
+        "min_spread": 0.15,
+        "eligible": true,
+        "import_now": 0.195615,
+        "intent": "d18_refill",
+        "target_export": 0.2523,
+        "window_rate": -0.006405,
+        "fill_bridge": false
+      },
+      "v16": {
+        "soc_pct": 100.0,
+        "charge_soc_ceiling": 90.0
+      },
+      "v11_v12": {
+        "control_phase": "inverter_live",
+        "inverter_control_enabled": true,
+        "may_write_inverter": true
+      },
+      "validator_rules_fired": [
+        "V1:PASS",
+        "V2:PASS",
+        "V3:PASS_EXPORT",
+        "V3:PASS_CHARGE_TOMORROW",
+        "V13:PASS",
+        "V14:PASS",
+        "V14b:PASS",
+        "V6:PASS",
+        "V7:PASS",
+        "V7b:PASS",
+        "V8:SKIP",
+        "V5:PASS",
+        "V4:PASS",
+        "V10:PASS",
+        "V9:PASS",
+        "V15:PASS",
+        "V16:FORCE_OFF",
+        "V11:KILL_ON",
+        "V12:phase=inverter_live",
+        "V11V12:MAY_WRITE_TRUE_PHASE1_STILL_STUB"
+      ],
+      "arbitrage_charge_restored": true,
+      "why_reconciled": "ok"
+    },
+    "actions": [
+      {
+        "type": "discharge",
+        "start": "17:00",
+        "end": "19:30",
+        "kwh": 20.0,
+        "reason": "V14-eligible export 17:00\u201319:30 (min_sell=0.0000)"
+      },
+      {
+        "type": "charge",
+        "start": "09:00",
+        "end": "16:00",
+        "kwh": 20.0,
+        "day": "tomorrow",
+        "reason": "D18 tomorrow negative refill"
+      }
+    ],
+    "summary_plain_full": "Saturday 05 Sep \u00b7 16:05\n\nSell deep + recharge on negative import\nSell 17:00\u201319:30 \u00b7 ~20.0 kWh \u00b7 about \u00a34.44\nCharge tomorrow 09:00\u201316:00 \u00b7 ~20.0 kWh \u00b7 grid pays about \u00a30.65\nNet for these windows about \u00a35.09\nBattery ~100% \u2192 ~38% after sell; ~100% after charge\nKeep at least 23% after sell (arbitrage floor)\n\nCloudy stretch \u2014 selling only expected spill; rest fills toward full.\n\nHouse\n  used ~11.8 kWh \u00b7 left today ~4.4 kWh \u00b7 full day ~16.2 kWh\n  Tomorrow (Sun 06) ~13.1 kWh \u00b7 overnight ~8.5 kWh\nSun\n  so far ~19.1 kWh \u00b7 left today ~3.3 kWh\n  Tomorrow (Sun 06) ~15.2 kWh\n\nLive rates now: import 19.6p  export 12.8p",
+    "summary_plain": "Saturday 05 Sep \u00b7 16:05\n\nSell deep + recharge on negative import\nSell 17:00\u201319:30 \u00b7 ~20.0 kWh \u00b7 about \u00a34.44\nCharge tomorrow 09:00\u201316:00 \u00b7 ~20.0 kWh \u00b7 grid pays about \u00a30.65\nNet for these windows about \u00a35.09\nBattery ~100% \u2192 ~38% after sell; ~100% after charge\nKeep at least 23% after sell (arbitrage floor)\n\nCloudy stretch \u2014 selling only expected spill; rest fills toward full.\n\nHouse\n  used ~11.8 kWh \u00b7 left today ~4.4 kWh \u00b7 full day ~16.2 kWh\n  Tomorrow (Sun 06) ~13.1 kWh \u00b7 overnight ~8.5 kWh\nSun\n  so far ~19.1 kWh \u00b7 left today ~3.3 kWh\n  Tomorrow (Sun 06) ~15.2 kWh\n\nLive rates now: import 19.6p  export 12.8p",
+    "decision_label": "Sell now, recharge tomorrow"
+  },
+  "surplus": {
+    "load_forecast": {
+      "source": "weighted_hh_profile+inday+live_load_hint",
+      "load_method": "weighted_hh_profile",
+      "assumed_daily_load_kwh": 16.19,
+      "full_day_today_kwh": 16.19,
+      "remaining_today_kwh": 4.39,
+      "tomorrow_kwh": 13.11,
+      "tomorrow_label": "Sunday 06 Sep 2026",
+      "peak_band_today_kwh": 1.1,
+      "confidence": 0.85,
+      "hours_left_today": 7.92,
+      "comparable_days_n": 22,
+      "history_days_sampled": 22,
+      "history_daily_mean_kwh": 13.13,
+      "history_centre_tomorrow_kwh": 13.11,
+      "season_filtered": true,
+      "history_samples": [
+        12.8,
+        13.8,
+        15.1,
+        10.4,
+        10.8,
+        10.7,
+        13.0,
+        15.2,
+        12.7,
+        10.7,
+        10.1,
+        18.1,
+        9.1,
+        15.9
+      ],
+      "today_used_kwh": 11.8,
+      "overnight_kwh_est": 8.5,
+      "inday_scale": 1.42,
+      "profile_slots_n": 48,
+      "profile_sample_days": [
+        "2026-08-17",
+        "2026-08-18",
+        "2026-08-19",
+        "2026-08-20",
+        "2026-08-21",
+        "2026-08-22",
+        "2026-08-23",
+        "2026-08-29",
+        "2026-08-30",
+        "2026-08-31",
+        "2026-09-01",
+        "2026-09-02",
+        "2026-09-03",
+        "2026-09-04"
+      ],
+      "forward_day_loads": {
+        "2026-09-06": 13.11,
+        "2026-09-07": 13.15,
+        "2026-09-08": 13.15,
+        "2026-09-09": 13.53,
+        "2026-09-10": 13.06,
+        "2026-09-11": 13.48,
+        "2026-09-12": 13.27
+      },
+      "now_slot": 32,
+      "profile_kwh": [
+        0.2178,
+        0.2124,
+        0.2108,
+        0.2202,
+        0.2162,
+        0.2105,
+        0.2023,
+        0.2111,
+        0.205,
+        0.2063,
+        0.2398,
+        0.2071,
+        0.2006,
+        0.2596,
+        0.3296,
+        0.538,
+        0.4673,
+        0.6676,
+        0.5028,
+        0.4263,
+        0.4423,
+        0.3647,
+        0.411,
+        0.5447,
+        0.4436,
+        0.4684,
+        0.5,
+        0.3315,
+        0.4017,
+        0.3648,
+        0.4784,
+        0.5129,
+        0.4614,
+        0.4447,
+        0.4108,
+        0.4067,
+        0.5572,
+        0.654,
+        0.4518,
+        0.6266,
+        0.5274,
+        0.4491,
+        0.4479,
+        0.4611,
+        0.3593,
+        0.3116,
+        0.2257,
+        0.2273
+      ],
+      "overnight_after_midnight_kwh": 3.02,
+      "lts_days_n": 94,
+      "raw_daily_days_n": 35,
+      "daily_history_days_n": 89,
+      "history_source": "statistics+raw",
+      "profile_days_n": 22,
+      "accuracy_scale": 1.022,
+      "accuracy_raw_assumed_daily_load_kwh": 15.84,
+      "accuracy_raw_full_day_today_kwh": 15.84,
+      "accuracy_raw_tomorrow_kwh": 12.83,
+      "accuracy_raw_overnight_kwh_est": 8.32,
+      "accuracy_raw_peak_band_today_kwh": 1.08,
+      "accuracy_raw_history_daily_mean_kwh": 12.85,
+      "accuracy_raw_history_centre_tomorrow_kwh": 12.83,
+      "accuracy_raw_forward_day_loads": {
+        "2026-09-06": 12.83,
+        "2026-09-07": 12.87,
+        "2026-09-08": 12.87,
+        "2026-09-09": 13.24,
+        "2026-09-10": 12.78,
+        "2026-09-11": 13.19,
+        "2026-09-12": 12.98
+      },
+      "accuracy_scale_applied": true,
+      "holiday_enabled": false,
+      "holiday_active": false,
+      "holiday_applied": false
+    },
+    "pv_balance": {
+      "energy_now_kwh": 32.0,
+      "overnight_use_kwh": 6.4,
+      "pv_remaining_today_kwh": 3.29,
+      "pv_tomorrow_kwh": 15.21,
+      "pv_forward_kwh": 61.56,
+      "load_remaining_today_kwh": 4.39,
+      "load_tomorrow_kwh": 13.11,
+      "load_forward_kwh": 79.48,
+      "reserve_floor_kwh": 13.76,
+      "overnight_floor_kwh": 12.8,
+      "battery_need_kwh": 25.6,
+      "true_surplus_kwh": 0.0,
+      "soc_spare_kwh": 24.64,
+      "sellable_surplus_kwh": 20.62,
+      "sunny_tomorrow": true,
+      "horizon_ok": false,
+      "horizon_reason": "cloudy_or_deficit_ahead",
+      "horizon_days_available": 8,
+      "horizon_weak_days": 7,
+      "horizon_deficit_kwh": 33.99,
+      "prefer_hold_for_horizon_deficit": false,
+      "horizon_reserve_active": true,
+      "horizon_deficit_hold": {
+        "horizon_reserve_active": true,
+        "prefer_hold_for_horizon_deficit": false,
+        "horizon_ok": false,
+        "horizon_reason": "cloudy_or_deficit_ahead",
+        "horizon_deficit_kwh": 33.99,
+        "horizon_weak_days": 7,
+        "horizon_days_available": 8,
+        "material_kwh": 0.5,
+        "latched": false,
+        "reason": "horizon_reserve"
+      },
+      "weather_bridge_active": true,
+      "weather_bridge": {
+        "weather_bridge_active": true,
+        "p10_horizon_ok": false,
+        "p10_horizon_reason": "cloudy_or_deficit_ahead",
+        "p10_deficit_kwh": 74.1,
+        "p10_after_refill_ok": false,
+        "sellable_clip_kwh": 0.0,
+        "prefer_hold_except_clip": true,
+        "reason": "weather_bridge"
+      },
+      "p10_horizon_ok": false,
+      "p10_horizon_reason": "cloudy_or_deficit_ahead",
+      "p10_deficit_kwh": 74.1,
+      "p10_weak_days": 8,
+      "p10_after_refill_ok": false,
+      "surplus_mode": false,
+      "headroom_now_kwh": 0.0,
+      "headroom_morning_kwh": 6.4,
+      "morning_energy_kwh": 25.6,
+      "net_pv_tomorrow_kwh": 2.1,
+      "spill_tomorrow_kwh": 0.0,
+      "spill_clip_kwh": 0.0,
+      "p10_spill_tomorrow_kwh": 0.0,
+      "p10_today_overfill_kwh": 0.0,
+      "headroom_tight": false,
+      "spill_risk": false,
+      "sellable_arbitrage_kwh": 20.62
+    },
+    "tranches": {
+      "surplus_sell_enabled": true,
+      "assumed_peak_import_gbp": 0.5021,
+      "selfuse_weight_eff": 0.55,
+      "min_export_rate_reserve": 0.2862,
+      "min_export_rate_surplus": 0.14,
+      "min_export_rate_arbitrage": 0.0,
+      "assumed_tomorrow_surplus_export_gbp": 0.12
+    },
+    "export_slots_clear_reserve_gate": 0,
+    "export_slots_clear_surplus_gate": 15,
+    "export_max_gbp": 0.2382,
+    "any_surplus_clears": false,
+    "any_reserve_clears": false,
+    "prefer_export_surplus": false,
+    "prefer_negative_arbitrage": true,
+    "arbitrage_mode": true,
+    "sellable_arbitrage_kwh": 20.62,
+    "arbitrage": {
+      "arbitrage_mode": true,
+      "prefer_negative_arbitrage": true,
+      "arbitrage_keep_soc_pct": 35.57,
+      "arbitrage_keep_kwh": 11.382,
+      "sellable_arbitrage_kwh": 20.62,
+      "sellable_arbitrage_raw_kwh": 20.62,
+      "negative_hours": 7.5,
+      "negative_refill_potential_kwh": 57.0,
+      "export_slots_clear_arbitrage": 16,
+      "export_max_gbp": 0.2382,
+      "min_export_rate_arbitrage": 0.0,
+      "blockers": [],
+      "reason": "negative_import_arbitrage"
+    },
+    "buy_to_sell": {
+      "min_gap_gbp": 0.15,
+      "best_export_gbp": 0.2523,
+      "cheapest_import_gbp": -0.0457,
+      "gap_gbp": 0.298,
+      "eligible": true,
+      "reason": "buy_to_sell_gap_ok"
+    },
+    "buy_to_sell_eligible": true,
+    "spill_risk": false,
+    "tomorrow_refill": {
+      "rates_available": true,
+      "refill_hours": 18.0,
+      "refill_potential_kwh": 136.8,
+      "refill_kwh_capped": 136.8,
+      "refill_strength": 1.0,
+      "includes_negative": true,
+      "includes_very_low": true,
+      "negative_hours": 7.5,
+      "first_negative_start_m": 480,
+      "negative_slot_count": 15,
+      "avg_negative_rate": -0.0311,
+      "negative_refill_potential_kwh": 57.0,
+      "selfuse_weight_eff": 0.55,
+      "slot_count": 36,
+      "max_charge_power_kw": 8.0,
+      "charge_eff": 0.95
+    },
+    "import_remaining_today": [
+      {
+        "start": "2026-09-05T16:00:00+01:00",
+        "end": "2026-09-05T16:30:00+01:00",
+        "gbp_per_kwh": 0.195615
+      },
+      {
+        "start": "2026-09-05T16:30:00+01:00",
+        "end": "2026-09-05T17:00:00+01:00",
+        "gbp_per_kwh": 0.29841
+      },
+      {
+        "start": "2026-09-05T17:00:00+01:00",
+        "end": "2026-09-05T17:30:00+01:00",
+        "gbp_per_kwh": 0.44205
+      },
+      {
+        "start": "2026-09-05T17:30:00+01:00",
+        "end": "2026-09-05T18:00:00+01:00",
+        "gbp_per_kwh": 0.44877
+      },
+      {
+        "start": "2026-09-05T18:00:00+01:00",
+        "end": "2026-09-05T18:30:00+01:00",
+        "gbp_per_kwh": 0.46284
+      },
+      {
+        "start": "2026-09-05T18:30:00+01:00",
+        "end": "2026-09-05T19:00:00+01:00",
+        "gbp_per_kwh": 0.46746
+      },
+      {
+        "start": "2026-09-05T19:00:00+01:00",
+        "end": "2026-09-05T19:30:00+01:00",
+        "gbp_per_kwh": 0.371175
+      },
+      {
+        "start": "2026-09-05T19:30:00+01:00",
+        "end": "2026-09-05T20:00:00+01:00",
+        "gbp_per_kwh": 0.36624
+      },
+      {
+        "start": "2026-09-05T20:00:00+01:00",
+        "end": "2026-09-05T20:30:00+01:00",
+        "gbp_per_kwh": 0.3738
+      },
+      {
+        "start": "2026-09-05T20:30:00+01:00",
+        "end": "2026-09-05T21:00:00+01:00",
+        "gbp_per_kwh": 0.37275
+      },
+      {
+        "start": "2026-09-05T21:00:00+01:00",
+        "end": "2026-09-05T21:30:00+01:00",
+        "gbp_per_kwh": 0.369285
+      },
+      {
+        "start": "2026-09-05T21:30:00+01:00",
+        "end": "2026-09-05T22:00:00+01:00",
+        "gbp_per_kwh": 0.36456
+      },
+      {
+        "start": "2026-09-05T22:00:00+01:00",
+        "end": "2026-09-05T22:30:00+01:00",
+        "gbp_per_kwh": 0.33453
+      },
+      {
+        "start": "2026-09-05T22:30:00+01:00",
+        "end": "2026-09-05T23:00:00+01:00",
+        "gbp_per_kwh": 0.319725
+      },
+      {
+        "start": "2026-09-05T23:00:00+01:00",
+        "end": "2026-09-05T23:30:00+01:00",
+        "gbp_per_kwh": 0.347025
+      },
+      {
+        "start": "2026-09-05T23:30:00+01:00",
+        "end": "2026-09-06T00:00:00+01:00",
+        "gbp_per_kwh": 0.33222
+      }
+    ],
+    "import_tomorrow": [
+      {
+        "start": "2026-09-06T00:00:00+01:00",
+        "end": "2026-09-06T00:30:00+01:00",
+        "gbp_per_kwh": 0.34104
+      },
+      {
+        "start": "2026-09-06T00:30:00+01:00",
+        "end": "2026-09-06T01:00:00+01:00",
+        "gbp_per_kwh": 0.33873
+      },
+      {
+        "start": "2026-09-06T01:00:00+01:00",
+        "end": "2026-09-06T01:30:00+01:00",
+        "gbp_per_kwh": 0.317835
+      },
+      {
+        "start": "2026-09-06T01:30:00+01:00",
+        "end": "2026-09-06T02:00:00+01:00",
+        "gbp_per_kwh": 0.31143
+      },
+      {
+        "start": "2026-09-06T02:00:00+01:00",
+        "end": "2026-09-06T02:30:00+01:00",
+        "gbp_per_kwh": 0.29568
+      },
+      {
+        "start": "2026-09-06T02:30:00+01:00",
+        "end": "2026-09-06T03:00:00+01:00",
+        "gbp_per_kwh": 0.25767
+      },
+      {
+        "start": "2026-09-06T03:00:00+01:00",
+        "end": "2026-09-06T03:30:00+01:00",
+        "gbp_per_kwh": 0.25242
+      },
+      {
+        "start": "2026-09-06T03:30:00+01:00",
+        "end": "2026-09-06T04:00:00+01:00",
+        "gbp_per_kwh": 0.21084
+      },
+      {
+        "start": "2026-09-06T04:00:00+01:00",
+        "end": "2026-09-06T04:30:00+01:00",
+        "gbp_per_kwh": 0.218295
+      },
+      {
+        "start": "2026-09-06T04:30:00+01:00",
+        "end": "2026-09-06T05:00:00+01:00",
+        "gbp_per_kwh": 0.18921
+      },
+      {
+        "start": "2026-09-06T05:00:00+01:00",
+        "end": "2026-09-06T05:30:00+01:00",
+        "gbp_per_kwh": 0.23604
+      },
+      {
+        "start": "2026-09-06T05:30:00+01:00",
+        "end": "2026-09-06T06:00:00+01:00",
+        "gbp_per_kwh": 0.2142
+      },
+      {
+        "start": "2026-09-06T06:00:00+01:00",
+        "end": "2026-09-06T06:30:00+01:00",
+        "gbp_per_kwh": 0.20748
+      },
+      {
+        "start": "2026-09-06T06:30:00+01:00",
+        "end": "2026-09-06T07:00:00+01:00",
+        "gbp_per_kwh": 0.194145
+      },
+      {
+        "start": "2026-09-06T07:00:00+01:00",
+        "end": "2026-09-06T07:30:00+01:00",
+        "gbp_per_kwh": 0.15624
+      },
+      {
+        "start": "2026-09-06T07:30:00+01:00",
+        "end": "2026-09-06T08:00:00+01:00",
+        "gbp_per_kwh": 0.13776
+      },
+      {
+        "start": "2026-09-06T08:00:00+01:00",
+        "end": "2026-09-06T08:30:00+01:00",
+        "gbp_per_kwh": -0.01197
+      },
+      {
+        "start": "2026-09-06T08:30:00+01:00",
+        "end": "2026-09-06T09:00:00+01:00",
+        "gbp_per_kwh": 0.021525
+      },
+      {
+        "start": "2026-09-06T09:00:00+01:00",
+        "end": "2026-09-06T09:30:00+01:00",
+        "gbp_per_kwh": -0.006405
+      },
+      {
+        "start": "2026-09-06T09:30:00+01:00",
+        "end": "2026-09-06T10:00:00+01:00",
+        "gbp_per_kwh": -0.02163
+      },
+      {
+        "start": "2026-09-06T10:00:00+01:00",
+        "end": "2026-09-06T10:30:00+01:00",
+        "gbp_per_kwh": -0.02205
+      },
+      {
+        "start": "2026-09-06T10:30:00+01:00",
+        "end": "2026-09-06T11:00:00+01:00",
+        "gbp_per_kwh": -0.031605
+      },
+      {
+        "start": "2026-09-06T11:00:00+01:00",
+        "end": "2026-09-06T11:30:00+01:00",
+        "gbp_per_kwh": -0.038325
+      },
+      {
+        "start": "2026-09-06T11:30:00+01:00",
+        "end": "2026-09-06T12:00:00+01:00",
+        "gbp_per_kwh": -0.036645
+      },
+      {
+        "start": "2026-09-06T12:00:00+01:00",
+        "end": "2026-09-06T12:30:00+01:00",
+        "gbp_per_kwh": -0.032235
+      },
+      {
+        "start": "2026-09-06T12:30:00+01:00",
+        "end": "2026-09-06T13:00:00+01:00",
+        "gbp_per_kwh": -0.045675
+      },
+      {
+        "start": "2026-09-06T13:00:00+01:00",
+        "end": "2026-09-06T13:30:00+01:00",
+        "gbp_per_kwh": -0.04431
+      },
+      {
+        "start": "2026-09-06T13:30:00+01:00",
+        "end": "2026-09-06T14:00:00+01:00",
+        "gbp_per_kwh": -0.045045
+      },
+      {
+        "start": "2026-09-06T14:00:00+01:00",
+        "end": "2026-09-06T14:30:00+01:00",
+        "gbp_per_kwh": -0.03255
+      },
+      {
+        "start": "2026-09-06T14:30:00+01:00",
+        "end": "2026-09-06T15:00:00+01:00",
+        "gbp_per_kwh": -0.03507
+      },
+      {
+        "start": "2026-09-06T15:00:00+01:00",
+        "end": "2026-09-06T15:30:00+01:00",
+        "gbp_per_kwh": -0.04011
+      },
+      {
+        "start": "2026-09-06T15:30:00+01:00",
+        "end": "2026-09-06T16:00:00+01:00",
+        "gbp_per_kwh": -0.02247
+      },
+      {
+        "start": "2026-09-06T16:00:00+01:00",
+        "end": "2026-09-06T16:30:00+01:00",
+        "gbp_per_kwh": 0.294525
+      },
+      {
+        "start": "2026-09-06T16:30:00+01:00",
+        "end": "2026-09-06T17:00:00+01:00",
+        "gbp_per_kwh": 0.369495
+      },
+      {
+        "start": "2026-09-06T17:00:00+01:00",
+        "end": "2026-09-06T17:30:00+01:00",
+        "gbp_per_kwh": 0.452025
+      },
+      {
+        "start": "2026-09-06T17:30:00+01:00",
+        "end": "2026-09-06T18:00:00+01:00",
+        "gbp_per_kwh": 0.50211
+      },
+      {
+        "start": "2026-09-06T18:00:00+01:00",
+        "end": "2026-09-06T18:30:00+01:00",
+        "gbp_per_kwh": 0.49518
+      },
+      {
+        "start": "2026-09-06T18:30:00+01:00",
+        "end": "2026-09-06T19:00:00+01:00",
+        "gbp_per_kwh": 0.501165
+      },
+      {
+        "start": "2026-09-06T19:00:00+01:00",
+        "end": "2026-09-06T19:30:00+01:00",
+        "gbp_per_kwh": 0.38094
+      },
+      {
+        "start": "2026-09-06T19:30:00+01:00",
+        "end": "2026-09-06T20:00:00+01:00",
+        "gbp_per_kwh": 0.392805
+      },
+      {
+        "start": "2026-09-06T20:00:00+01:00",
+        "end": "2026-09-06T20:30:00+01:00",
+        "gbp_per_kwh": 0.376215
+      },
+      {
+        "start": "2026-09-06T20:30:00+01:00",
+        "end": "2026-09-06T21:00:00+01:00",
+        "gbp_per_kwh": 0.36918
+      },
+      {
+        "start": "2026-09-06T21:00:00+01:00",
+        "end": "2026-09-06T21:30:00+01:00",
+        "gbp_per_kwh": 0.368025
+      },
+      {
+        "start": "2026-09-06T21:30:00+01:00",
+        "end": "2026-09-06T22:00:00+01:00",
+        "gbp_per_kwh": 0.331275
+      },
+      {
+        "start": "2026-09-06T22:00:00+01:00",
+        "end": "2026-09-06T22:30:00+01:00",
+        "gbp_per_kwh": 0.332955
+      },
+      {
+        "start": "2026-09-06T22:30:00+01:00",
+        "end": "2026-09-06T23:00:00+01:00",
+        "gbp_per_kwh": 0.30366
+      }
+    ],
+    "capacity_kwh": 32.0,
+    "hard_min_soc_pct": 20.0,
+    "post_export_buffer_soc_pct": 3.0,
+    "energy_now_kwh": 32.0,
+    "prefer_hold_for_horizon_deficit": true,
+    "weather_bridge_active": true,
+    "horizon_reserve_active": true,
+    "horizon_deficit_hold": {
+      "horizon_reserve_active": true,
+      "prefer_hold_for_horizon_deficit": false,
+      "horizon_ok": false,
+      "horizon_reason": "cloudy_or_deficit_ahead",
+      "horizon_deficit_kwh": 33.99,
+      "horizon_weak_days": 7,
+      "horizon_days_available": 8,
+      "material_kwh": 0.5,
+      "latched": false,
+      "reason": "horizon_reserve"
+    },
+    "prefer_hold_for_better_export": false,
+    "forward_export_mode": true,
+    "prefer_split_sell": false,
+    "forward_export": {
+      "prefer_hold_for_better_export": false,
+      "forward_export_mode": false,
+      "d19_candidate": false,
+      "tomorrow_export_known": true,
+      "export_avg_past_gbp": 0.205,
+      "export_max_tomorrow_gbp": 0.2523,
+      "export_avg_tomorrow_gbp": 0.2253,
+      "export_past_slots_n": 6,
+      "export_tomorrow_slots_n": 6,
+      "baseline_source": "expected_gbp",
+      "peak_band_start": "16:00",
+      "peak_band_end": "19:00",
+      "margin_gbp": 0.0,
+      "rate_margin_gbp": 0.015,
+      "kwh_compared": 20.62,
+      "peak_pipe_kwh": 24.0,
+      "tonight_revenue_gbp": 4.5508,
+      "tomorrow_peak_revenue_gbp": 4.8401,
+      "tonight_eff_gbp": 0.2207,
+      "tomorrow_eff_gbp": 0.2347,
+      "threshold": "tomorrow_eff > tonight_eff + 1.5p",
+      "spill_force_sell": false,
+      "horizon_ok": false,
+      "blocked_by_d18": true,
+      "blocked_by_d26": false,
+      "reason": "d18_wins"
+    },
+    "split_sell": {
+      "prefer_split_sell": false,
+      "sell_tonight_kwh": 0.0,
+      "must_sell_kwh": 0.0,
+      "spill_tomorrow_kwh": 0.0,
+      "undeliverable_kwh": 0.0,
+      "peak_pipe_kwh": 24.0,
+      "peak_band_hours": 3.0,
+      "good_floor_gbp": 0.205,
+      "good_slots_n": 4,
+      "good_capacity_kwh": 16.0,
+      "spare_kwh": 20.62,
+      "p_export_kw": 8.0,
+      "reason": "d18_wins|not_d19_candidate|must_sell_too_small"
+    },
+    "sell_tonight_kwh": 0.0,
+    "export_max_tomorrow_gbp": 0.2523,
+    "export_avg_past_gbp": 0.205,
+    "horizon_hole_charge": {
+      "prefer_charge_horizon_hole": false,
+      "charge_kwh": 0.0,
+      "deficit_kwh": 74.1,
+      "headroom_kwh": 0.0,
+      "negative_hours": 7.5,
+      "blockers": [
+        "charge_too_small"
+      ],
+      "reason": "charge_too_small",
+      "intent": "house_need",
+      "day": "tomorrow",
+      "agile_buy_d29": true,
+      "cover_gap_kwh": 0.0,
+      "cover_ok": true,
+      "fill_bridge": false,
+      "pending_tomorrow_fill": false,
+      "bms_emergency": false
+    },
+    "prefer_charge_horizon_hole": false,
+    "agile_buy": {
+      "prefer_charge": false,
+      "charge_kwh": 0.0,
+      "cover_gap_kwh": 0.0,
+      "cover_ok": true,
+      "fill_bridge": false,
+      "pending_tomorrow_fill": false,
+      "pending_today_fill": false,
+      "fill_start_m": null,
+      "pre_fill_gap_kwh": 0.0,
+      "fill_lead_until_m": null,
+      "later_cheaper_zero": false,
+      "projected_kwh": 28.242,
+      "project_path": "later_today_hh",
+      "planned_pv_remaining_kwh": 2.87,
+      "day_floor_kwh": 7.36,
+      "headroom_kwh": 0.0,
+      "p10_deficit_kwh": 74.1,
+      "tomorrow_known": true,
+      "next_cheap_day": "today",
+      "next_cheap_start_m": 1320,
+      "next_cheap_rate": 0.33453,
+      "window_day": null,
+      "qualifying_n": 39,
+      "zero_n": 15,
+      "reason": "charge_too_small",
+      "blockers": [
+        "charge_too_small"
+      ],
+      "intent": "house_need",
+      "p_charge_kw": 8.0,
+      "bms_emergency": false,
+      "bms_need_kwh": 0.0,
+      "bms_trough_kwh": 30.48,
+      "bms_trip_kwh": 6.4,
+      "bms_too_late": false,
+      "bms_before_m": null,
+      "bms_path": "until_later_recharge",
+      "allow_any_rate": false
+    },
+    "bms_floor": {
+      "bms_emergency": false,
+      "bms_need_kwh": 0.0,
+      "bms_trough_kwh": 30.48,
+      "bms_trip_kwh": 6.4,
+      "bms_too_late": false,
+      "bms_path": "until_later_recharge",
+      "allow_any_rate": false
+    },
+    "recommended_mode_hint": "export_and_charge_negative_arbitrage"
+  },
+  "battery": {
+    "soc_pct": 100.0,
+    "energy_kwh": 32.0,
+    "capacity_kwh": 32.0,
+    "capacity_ah": 628.0,
+    "hard_min_soc_pct": 20.0,
+    "hard_min_kwh": 6.4,
+    "overnight_use_soc_pct": 20.0,
+    "overnight_use_kwh": 6.4,
+    "post_export_buffer_soc_pct": 3.0,
+    "post_export_target_soc_pct": 43.0,
+    "post_export_target_kwh": 13.76,
+    "effective_target_kwh": 7.36,
+    "arbitrage_mode": true,
+    "arbitrage_keep_soc_pct": 23.0,
+    "arbitrage_keep_kwh": 7.36,
+    "extra_hold_kwh": 0.0,
+    "spare_exportable_kwh": 24.64,
+    "soc_valid": true,
+    "soc_source": "live"
+  },
+  "power": {
+    "ok": true,
+    "source": "solarsynk_ixv",
+    "missing": [],
+    "battery_voltage_v": 56.0,
+    "max_charge_current_a": 150.0,
+    "max_discharge_current_a": 150.0,
+    "p_batt_charge_kw": 8.4,
+    "p_batt_export_kw": 8.4,
+    "ac_inverter_kw": 8.0,
+    "ac_sell_kw": 8.0,
+    "p_charge_kw": 8.0,
+    "p_export_kw": 8.0,
+    "eta_charge": 0.95,
+    "eta_discharge": 0.97
+  },
+  "export_gate": {
+    "assumed_peak_import_gbp": 0.3,
+    "selfuse_weight_used": 0.55,
+    "opportunity_cost_per_kwh": 0.2762,
+    "min_export_rate_to_sell": 0.0,
+    "min_export_spread_gbp": 0.01,
+    "any_remaining_slot_clears_gate": true,
+    "min_export_rate_reserve": 0.2862,
+    "min_export_rate_surplus": 0.14,
+    "min_export_rate_arbitrage": 0.0,
+    "any_surplus_clears": false,
+    "prefer_negative_arbitrage": true,
+    "recommended_mode_hint": "export_and_charge_negative_arbitrage"
+  },
+  "pv": {
+    "primary_forecast_source": "solcast",
+    "solcast_today_kwh": 32.8787,
+    "solcast_tomorrow_kwh": 28.3163,
+    "solcast_remaining_today_kwh": 5.3358,
+    "solcast_today_kwh_raw": 32.8787,
+    "solcast_tomorrow_kwh_raw": 28.3163,
+    "solcast_remaining_today_kwh_raw": 5.3358,
+    "solcast_today_kwh_dampened": 17.656,
+    "solcast_tomorrow_kwh_dampened": 15.206,
+    "solcast_remaining_today_kwh_dampened": 3.295,
+    "solcast_tomorrow_kwh_planned": 15.206,
+    "solcast_remaining_today_kwh_planned": 3.295,
+    "estimate10_today_kwh": 30.4174,
+    "estimate10_tomorrow_kwh": 15.4502,
+    "estimate10_remaining_kwh": 4.6443,
+    "dampen_factor": 1.0,
+    "site_bias": 1.0,
+    "site_bias_meta": {
+      "bias": 0.75,
+      "applied": true,
+      "actual_so_far_kwh": 19.1,
+      "expected_so_far_kwh": 27.543
+    },
+    "pv_etoday_kwh": 19.1,
+    "tomorrow_label": "Sunday 06 Sep 2026",
+    "scale_applied": 0.537,
+    "horizon": {
+      "days": [
+        {
+          "offset_days": 0,
+          "label": "today remaining",
+          "raw_kwh": 5.336,
+          "planned_kwh": 3.295,
+          "dampened_kwh": 3.295,
+          "p10_kwh": 2.494,
+          "estimate10_kwh": 4.644,
+          "load_kwh": 4.39,
+          "covers_load": false,
+          "covers_p10": false,
+          "deficit_kwh": 1.09,
+          "p10_deficit_kwh": 1.9
+        },
+        {
+          "offset_days": 0,
+          "label": "today remaining",
+          "raw_kwh": 5.336,
+          "planned_kwh": 3.296,
+          "dampened_kwh": 3.296,
+          "p10_kwh": 2.494,
+          "estimate10_kwh": 4.644,
+          "load_kwh": 16.19,
+          "covers_load": false,
+          "covers_p10": false,
+          "deficit_kwh": 12.89,
+          "p10_deficit_kwh": 13.7
+        },
+        {
+          "offset_days": 1,
+          "label": "Sunday 06 Sep 2026",
+          "raw_kwh": 28.316,
+          "planned_kwh": 15.206,
+          "dampened_kwh": 15.206,
+          "p10_kwh": 8.297,
+          "estimate10_kwh": 15.45,
+          "load_kwh": 13.11,
+          "covers_load": true,
+          "covers_p10": false,
+          "deficit_kwh": 0.0,
+          "p10_deficit_kwh": 4.81
+        },
+        {
+          "offset_days": 2,
+          "label": "Monday 07 Sep",
+          "raw_kwh": 20.197,
+          "planned_kwh": 10.846,
+          "dampened_kwh": 9.939,
+          "p10_kwh": 3.876,
+          "estimate10_kwh": 7.217,
+          "load_kwh": 13.15,
+          "covers_load": false,
+          "covers_p10": false,
+          "deficit_kwh": 3.21,
+          "p10_deficit_kwh": 9.27
+        },
+        {
+          "offset_days": 3,
+          "label": "Tuesday 08 Sep",
+          "raw_kwh": 18.754,
+          "planned_kwh": 10.071,
+          "dampened_kwh": 7.873,
+          "p10_kwh": 0.687,
+          "estimate10_kwh": 1.28,
+          "load_kwh": 13.15,
+          "covers_load": false,
+          "covers_p10": false,
+          "deficit_kwh": 5.28,
+          "p10_deficit_kwh": 12.46
+        },
+        {
+          "offset_days": 4,
+          "label": "Wednesday 09 Sep",
+          "raw_kwh": 24.725,
+          "planned_kwh": 13.277,
+          "dampened_kwh": 12.373,
+          "p10_kwh": 5.188,
+          "estimate10_kwh": 9.661,
+          "load_kwh": 13.53,
+          "covers_load": false,
+          "covers_p10": false,
+          "deficit_kwh": 1.16,
+          "p10_deficit_kwh": 8.34
+        },
+        {
+          "offset_days": 5,
+          "label": "Thursday 10 Sep",
+          "raw_kwh": 15.925,
+          "planned_kwh": 8.552,
+          "dampened_kwh": 6.556,
+          "p10_kwh": 0.306,
+          "estimate10_kwh": 0.57,
+          "load_kwh": 13.06,
+          "covers_load": false,
+          "covers_p10": false,
+          "deficit_kwh": 6.5,
+          "p10_deficit_kwh": 12.75
+        },
+        {
+          "offset_days": 6,
+          "label": "Friday 11 Sep",
+          "raw_kwh": 20.858,
+          "planned_kwh": 11.201,
+          "dampened_kwh": 9.617,
+          "p10_kwh": 2.613,
+          "estimate10_kwh": 4.865,
+          "load_kwh": 13.48,
+          "covers_load": false,
+          "covers_p10": false,
+          "deficit_kwh": 3.86,
+          "p10_deficit_kwh": 10.87
+        }
+      ],
+      "days_available": 8,
+      "horizon_ok": false,
+      "horizon_reason": "cloudy_or_deficit_ahead",
+      "weak_days": 7,
+      "total_pv_dampened_kwh": 68.16,
+      "total_load_kwh": 100.06,
+      "total_deficit_kwh": 33.99,
+      "p10_horizon_ok": false,
+      "p10_horizon_reason": "cloudy_or_deficit_ahead",
+      "p10_weak_days": 8,
+      "p10_deficit_kwh": 74.1,
+      "total_p10_kwh": 25.96,
+      "p10_after_refill_ok": false,
+      "p10_after_refill_reason": "cloudy_or_deficit_ahead",
+      "includes_today_remaining": true,
+      "note": "Enable Solcast Forecast Day 3-7 entities for multi-day horizon; tomorrow-only if those sensors are missing/disabled."
+    },
+    "accuracy_scale": 0.537,
+    "solcast_remaining_today_kwh_planned_cover": 2.865,
+    "intraday_remaining_bias": 1.15,
+    "remaining_scale_applied": 0.6176,
+    "accuracy_scale_applied": true
+  },
+  "rates_summary": {
+    "import_now": 0.195615,
+    "export_now": 0.1276,
+    "export_stats": {
+      "min": 0.1276,
+      "max": 0.2382,
+      "avg": 0.1829,
+      "count": 16
+    },
+    "tomorrow_refill": {
+      "rates_available": true,
+      "refill_hours": 18.0,
+      "refill_potential_kwh": 136.8,
+      "refill_kwh_capped": 136.8,
+      "refill_strength": 1.0,
+      "includes_negative": true,
+      "includes_very_low": true,
+      "negative_hours": 7.5,
+      "first_negative_start_m": 480,
+      "negative_slot_count": 15,
+      "avg_negative_rate": -0.0311,
+      "negative_refill_potential_kwh": 57.0,
+      "selfuse_weight_eff": 0.55,
+      "slot_count": 36,
+      "max_charge_power_kw": 8.0,
+      "charge_eff": 0.95
+    }
+  },
+  "helpers_snapshot": {
+    "soc_floor": "20.0",
+    "overnight_use": "20.0",
+    "buffer": "3.0",
+    "peak_import": "0.3",
+    "selfuse_weight": "0.6",
+    "min_export_spread": "0.01",
+    "min_benefit": "0.15",
+    "phase": "inverter_live",
+    "kill": "on"
+  }
+}

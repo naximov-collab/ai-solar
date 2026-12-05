@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Deploy artifacts / bloat
+*.bak
+*.bak_*
+*.b64
+*.b64oneline
+pack_chunk_*.b64
+packager_b64_part*.txt
+ha-deploy/packager_zlib.b64
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.cursor/*
+!.cursor/environment.json
+
+# Local duplicates
+INVERTER_SETTINGS(1).md
+
+# Scratch / audit dumps (audit 9f, 14 Nov 2026)
+ha-deploy/_tmp_*
+ha-deploy/_mirror_bak_*/
+_ha_audit_*/
+*.zip

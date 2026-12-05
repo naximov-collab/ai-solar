@@ -1,0 +1,145 @@
+title: AI Solar — Plan
+views:
+  - title: Plan
+    path: plan
+    type: sections
+    max_columns: 2
+    sections:
+      # ── Left: decision + load/surplus ──
+      - type: grid
+        column_span: 1
+        cards:
+          - type: heading
+            heading: Today’s energy plan
+            heading_style: title
+            icon: mdi:solar-power
+
+          - type: markdown
+            content: |
+              ### What this page shows
+              AI Solar uses **battery**, **Octopus prices**, **solar forecast**, and **house load history**
+              to recommend **keep for the house** or **sell true surplus**.
+
+              **Phase 1:** recommendation only — does **not** change the inverter.
+              Keep the kill switch **OFF** on Config unless you move to Phase 2.
+
+          - type: markdown
+            content: |
+              ### Decision
+              **{{ states('sensor.ai_solar_plan_mode') }}**
+
+              {{ state_attr('sensor.ai_solar_plan_summary', 'full_text') or states('sensor.ai_solar_plan_summary') }}
+
+          - type: entities
+            show_header_toggle: false
+            entities:
+              - entity: sensor.ai_solar_plan_mode
+                name: Decision
+              - entity: input_text.ai_solar_last_status
+                name: Status line
+
+          - type: heading
+            heading: Load-aware surplus
+            heading_style: title
+            icon: mdi:home-lightning-bolt
+
+          - type: markdown
+            content: |
+              ### Why this block
+              On sunny tomorrows, spare battery is not always best kept for peak import.
+              Load history (and Config overrides) let the planner sell **true surplus** when
+              today’s export beats tomorrow’s dump.
+
+              - **Load forecast** — expected daily house use (kWh); open attributes for source  
+              - **Sellable surplus** — load-aware kWh that could be sold  
+              - **SOC spare** — spare from reserve model alone  
+              - **Min surplus sell** — looser tranche-B gate (£/kWh)  
+              - **Active min sell** — gate currently used for “worth exporting?”
+
+          - type: entities
+            title: Load & surplus
+            show_header_toggle: false
+            state_color: true
+            entities:
+              - entity: sensor.ai_solar_load_forecast_daily
+                name: Load forecast
+              - entity: sensor.ai_solar_sellable_surplus_kwh
+                name: Sellable surplus
+              - entity: sensor.ai_solar_spare_kwh
+                name: SOC spare
+              - entity: sensor.ai_solar_min_export_surplus
+                name: Min surplus sell
+              - entity: sensor.ai_solar_min_export_rate
+                name: Active min sell
+
+      # ── Right: battery, learning, controls ──
+      - type: grid
+        column_span: 1
+        cards:
+          - type: heading
+            heading: Battery & gates
+            heading_style: title
+            icon: mdi:battery
+
+          - type: markdown
+            content: |
+              ### Snapshot
+              - **Post-sale target** — % to keep after any sell  
+              - **Refill score** — 0–1 strength of **tomorrow’s** cheap/negative import windows
+
+          - type: entities
+            title: Battery
+            show_header_toggle: false
+            entities:
+              - entity: sensor.solarsynkv3_0000000000_battery_soc
+                name: Battery SOC
+              - entity: sensor.ai_solar_post_export_target_pct
+                name: Post-sale target
+              - entity: sensor.ai_solar_refill_strength
+                name: Refill score
+
+          - type: heading
+            heading: Learning tips
+            heading_style: title
+            icon: mdi:lightbulb-on
+
+          - type: markdown
+            content: |
+              From recent plan history. **Not auto-applied.**  
+              Long tips: open the entity for full text (card row may truncate).
+
+          - type: entities
+            title: Tips
+            show_header_toggle: false
+            entities:
+              - entity: sensor.ai_solar_recommendation
+                name: Setting tip
+              - entity: sensor.ai_solar_history_plans
+                name: Plans sampled
+
+          - type: heading
+            heading: Controls
+            heading_style: title
+            icon: mdi:play-circle
+
+          - type: markdown
+            content: |
+              **Run plan now** after ~16:00 or anytime to refresh.  
+              Phase 1 updates this page and notification only — not the inverter.
+
+          - type: entities
+            title: Controls
+            show_header_toggle: false
+            entities:
+              - entity: input_button.ai_solar_run_now
+                name: Run plan now
+              - entity: input_boolean.ai_solar_planner_enabled
+                name: Planner on/off
+              - entity: input_boolean.ai_solar_inverter_control_enabled
+                name: Kill switch
+              - entity: input_select.ai_solar_control_phase
+                name: Product phase
+
+          - type: markdown
+            content: |
+              [Open Config](/ai-solar-config/config) — reserves, economics, load/surplus helpers.

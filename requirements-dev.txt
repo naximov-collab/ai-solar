@@ -1,0 +1,4 @@
+# Development/test dependencies for the AI Solar planner (ha-deploy/ test suite).
+# The runtime planner modules run inside Home Assistant AppDaemon; the tests here
+# load individual modules and only need pytest plus the Python standard library.
+pytest==9.1.1

@@ -1,0 +1,238 @@
+title: AI Solar — Config
+views:
+  - title: Config
+    path: config
+    type: sections
+    max_columns: 2
+    sections:
+      # ── Left: safety, run, battery, load/surplus ──
+      - type: grid
+        column_span: 1
+        cards:
+          - type: heading
+            heading: Safety & mode
+            heading_style: title
+            icon: mdi:shield-home
+
+          - type: markdown
+            content: |
+              ### Kill switch
+              **OFF (Phase 1):** never change the inverter. Plans still run.  
+              **ON:** only with phase `inverter_live` (Phase 2). Turn OFF anytime to stop control.
+
+          - type: entities
+            title: Safety
+            show_header_toggle: false
+            entities:
+              - entity: input_boolean.ai_solar_inverter_control_enabled
+                name: Kill switch (inverter)
+              - entity: input_select.ai_solar_control_phase
+                name: Product phase
+
+          - type: markdown
+            content: |
+              ### Planner
+              Enable = daily plan + Run now. Does not control the inverter by itself.  
+              Run now = recalculate (Phase 1 updates Plan page only).
+
+          - type: entities
+            title: Planner
+            show_header_toggle: false
+            entities:
+              - entity: input_boolean.ai_solar_planner_enabled
+                name: Enable planner
+              - entity: input_button.ai_solar_run_now
+                name: Run plan now
+
+          - type: heading
+            heading: Battery reserve
+            heading_style: title
+            icon: mdi:battery
+
+          - type: markdown
+            content: |
+              ### Post-sale target
+              **Target % ≈ Hard floor + Overnight use + Buffer**  
+              Example: 10 + 20 + 3 = **33%**. Planner will not plan sells below this target.
+
+          - type: entities
+            title: Reserve %
+            show_header_toggle: false
+            entities:
+              - entity: input_number.ai_solar_soc_floor
+                name: Hard floor
+              - entity: input_number.ai_solar_overnight_use_soc
+                name: Overnight use
+              - entity: input_number.ai_solar_post_export_buffer_soc
+                name: Extra buffer
+              - entity: sensor.ai_solar_post_export_target_pct
+                name: Post-sale target
+              - entity: input_number.ai_solar_soc_kill_hysteresis
+                name: Kill hysteresis (P2)
+
+          - type: markdown
+            content: |
+              ### Weak next-day solar
+              If tomorrow’s Solcast total is below the threshold, keep extra kWh today
+              (unless a strong next-day cheap grid refill is expected).
+
+          - type: entities
+            title: Weak-solar hold
+            show_header_toggle: false
+            entities:
+              - entity: input_number.ai_solar_low_solar_threshold_kwh
+                name: Weak-solar threshold
+              - entity: input_number.ai_solar_extra_hold_kwh
+                name: Extra hold
+
+          - type: heading
+            heading: Load & surplus
+            heading_style: title
+            icon: mdi:home-lightning-bolt
+
+          - type: markdown
+            content: |
+              ### Sunny-tomorrow surplus
+              When tomorrow’s PV covers the house, you may sell **true surplus** today if export beats
+              tomorrow’s dump price.
+
+              - **Surplus sell** — On = allow that path; Off = reserve/hold only  
+              - **Surplus export rate** — expected tomorrow dump £/kWh (default 0.12)  
+              - **Daily house load** — **0** = use HA history; set only to override  
+              - Read-only rows show what the planner is using now
+
+          - type: entities
+            title: Load & surplus
+            show_header_toggle: false
+            entities:
+              - entity: input_boolean.ai_solar_surplus_sell_enabled
+                name: Surplus sell
+              - entity: input_number.ai_solar_assumed_surplus_export_gbp
+                name: Surplus export rate
+              - entity: input_number.ai_solar_assumed_daily_load_kwh
+                name: Daily load (0=history)
+              - entity: sensor.ai_solar_load_forecast_daily
+                name: Load forecast
+              - entity: sensor.ai_solar_sellable_surplus_kwh
+                name: Sellable surplus
+              - entity: sensor.ai_solar_min_export_surplus
+                name: Min surplus sell
+
+      # ── Right: economics, charge, schedule, learning, status ──
+      - type: grid
+        column_span: 1
+        cards:
+          - type: heading
+            heading: Economics
+            heading_style: title
+            icon: mdi:currency-gbp
+
+          - type: markdown
+            content: |
+              ### Export gates
+              Keeps battery for expensive evening import unless surplus mode (left) is open.
+
+              - **Peak self-use** — £ of 1 kWh kept for evening import (~0.40)  
+              - **Self-use weight** — higher = less export (~0.65–0.85)  
+              - **Min margin** — extra £/kWh on top (default 0.02)  
+              - **Min benefit** — skip tiny export windows (default £0.20)
+
+          - type: entities
+            title: Export gates
+            show_header_toggle: false
+            entities:
+              - entity: input_number.ai_solar_assumed_peak_import
+                name: Peak self-use
+              - entity: input_number.ai_solar_selfuse_weight
+                name: Self-use weight
+              - entity: input_number.ai_solar_min_export_spread
+                name: Min sell margin
+              - entity: input_number.ai_solar_min_benefit_gbp
+                name: Min export benefit
+              - entity: sensor.ai_solar_min_export_rate
+                name: Active min sell
+
+          - type: heading
+            heading: Cheap grid charge
+            heading_style: title
+            icon: mdi:battery-charging
+
+          - type: markdown
+            content: |
+              ### Phase 2 only
+              Stored for later. Phase 1 never grid-charges from these.  
+              Charge when import ≤ 0, or (peak self-use − import) ≥ min spread.
+
+          - type: entities
+            title: Charge settings
+            show_header_toggle: false
+            entities:
+              - entity: input_boolean.ai_solar_cheap_charge_enabled
+                name: Auto grid-charge
+              - entity: input_number.ai_solar_min_charge_spread
+                name: Min charge spread
+              - entity: input_number.ai_solar_charge_soc_ceiling
+                name: Charge ceiling
+
+          - type: heading
+            heading: Schedule
+            heading_style: title
+            icon: mdi:clock
+
+          - type: markdown
+            content: |
+              - **Primary** — main plan after export prices (default 16:05)  
+              - **Retry until** — if rates late (default 18:00)  
+              - **Import peak** — expensive buy window for maths (default 16:00–19:00)
+
+          - type: entities
+            title: Times
+            show_header_toggle: false
+            entities:
+              - entity: input_datetime.ai_solar_primary_run_time
+                name: Primary plan time
+              - entity: input_datetime.ai_solar_retry_until_time
+                name: Retry until
+              - entity: input_datetime.ai_solar_import_peak_start
+                name: Peak import start
+              - entity: input_datetime.ai_solar_import_peak_end
+                name: Peak import end
+
+          - type: heading
+            heading: Learning tips
+            heading_style: title
+            icon: mdi:lightbulb-on
+
+          - type: markdown
+            content: |
+              From recent plan history. **Not applied automatically** — change a gate only if you agree.
+              Long tips: open the entity → attributes / more-info for full text.
+
+          - type: entities
+            title: Tips & samples
+            show_header_toggle: false
+            entities:
+              - entity: sensor.ai_solar_recommendation
+                name: Setting tip
+              - entity: sensor.ai_solar_history_plans
+                name: Plans sampled
+
+          - type: heading
+            heading: Status
+            heading_style: title
+            icon: mdi:information
+
+          - type: entities
+            title: Live status
+            show_header_toggle: false
+            entities:
+              - entity: input_text.ai_solar_last_status
+                name: Last status
+              - entity: sensor.ai_solar_plan_mode
+                name: Plan decision
+              - entity: sensor.ai_solar_refill_strength
+                name: Refill score
+
+          - type: markdown
+            content: |
+              [Open Plan](/ai-solar-plan/plan) — decision and load-aware surplus.

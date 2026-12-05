@@ -1,0 +1,52 @@
+{% set m = 'sensor.tariff_compare_30d' %}
+{% set st = state_attr(m, 'status') %}
+{% if states(m) in ['unknown', 'unavailable'] or st is none %}
+⏳ Not calculated yet. It runs at start-up and daily at 06:00.
+{% elif state_attr(m, 'cheaper') is none %}
+⚠️ **Not enough meter data yet.** Only {{ state_attr(m, 'completeness_pct') or 0 }}% of half-hours are in, so no figures.{% if state_attr(m, 'error') %} Last error: {{ state_attr(m, 'error') }}{% endif %}
+{% else %}
+{% set a = states.sensor.tariff_compare_agile_30d.attributes %}
+{% set f = states.sensor.tariff_compare_flux_30d.attributes %}
+{% set c = state_attr(m, 'cheaper') %}
+{% set ws = as_datetime(state_attr(m, 'window_start')) %}
+{% set we = as_datetime(state_attr(m, 'window_end')) %}
+{% set miss = state_attr(m, 'missing_days_text') %}
+{% if c == 'tie' %}
+## 🤝 Agile and Flux cost the same
+{% else %}
+## 🏆 {{ 'Flux' if c == 'flux' else 'Agile' }} is cheaper by £{{ '%.2f' | format(state_attr(m, 'difference_gbp') | float(0)) }}
+{{ state_attr(m, 'difference_pct') }}% less, about £{{ '%.0f' | format(state_attr(m, 'per_month_gbp') | float(0)) }} a month.
+{% endif %}
+
+| | {{ '✅ ' if c == 'agile' }}Agile | {{ '✅ ' if c == 'flux' }}Flux |
+|:--|--:|--:|
+| Import {{ '%.0f' | format(a.import_kwh | float(0)) }} kWh | £{{ '%.2f' | format(a.import_gbp | float(0)) }} | £{{ '%.2f' | format(f.import_gbp | float(0)) }} |
+| Export {{ '%.0f' | format(a.export_kwh | float(0)) }} kWh | −£{{ '%.2f' | format(a.export_gbp | float(0)) }} | −£{{ '%.2f' | format(f.export_gbp | float(0)) }} |
+| Standing charge | £{{ '%.2f' | format(a.standing_gbp | float(0)) }} | £{{ '%.2f' | format(f.standing_gbp | float(0)) }} |
+| **Net cost** | **£{{ '%.2f' | format(a.net_gbp | float(0)) }}** | **£{{ '%.2f' | format(f.net_gbp | float(0)) }}** |
+| Average import | {{ '%.1f' | format(a.avg_import_p | float(0)) }}p | {{ '%.1f' | format(f.avg_import_p | float(0)) }}p |
+
+📊 {% if state_attr(m, 'partial') %}Based on {{ state_attr(m, 'completeness_pct') }}% of half-hours{% if miss %}, no meter data for {{ miss }}{% endif %}{% else %}All half-hours in{% endif %} · {{ ws.strftime('%-d %b') if ws else '—' }} to {{ we.strftime('%-d %b') if we else '—' }} · updated {{ state_attr(m, 'updated_text') }}
+{% if st == 'stale' %}
+
+⚠️ Newest meter day is {{ state_attr(m, 'data_age_days') }} days old. Octopus hasn't sent newer readings.
+{% endif %}
+{% set mix = state_attr(m, 'flux_import_agile_outgoing') %}
+{% if mix %}
+
+🔀 Your mix (Flux import, Agile Outgoing export): £{{ '%.2f' | format(mix.net_gbp | float(0)) }}
+{% endif %}
+{% set bs = state_attr(m, 'by_strategy') %}
+{% if bs %}
+
+🔋 Agile strategy ({{ bs.agile_strategy.days }} days): Agile £{{ '%.2f' | format(bs.agile_strategy.agile_net_gbp | float(0)) }} · Flux £{{ '%.2f' | format(bs.agile_strategy.flux_net_gbp | float(0)) }}
+
+🔋 Flux strategy ({{ bs.flux_strategy.days }} days): Agile £{{ '%.2f' | format(bs.flux_strategy.agile_net_gbp | float(0)) }} · Flux £{{ '%.2f' | format(bs.flux_strategy.flux_net_gbp | float(0)) }}
+{% endif %}
+{% if state_attr(m, 'price_changed') %}
+
+💷 Prices changed in this window ({{ state_attr(m, 'price_change_short') }}). Each half-hour uses the rate in force then.
+{% endif %}
+{% endif %}
+
+<small>Both columns price the same half-hours. Region J, public Octopus rates. The battery steered for Agile until 19 Oct and Flux from 20 Oct, so each column favours that plan. Not re-simulated.</small>
